@@ -739,6 +739,227 @@ document.addEventListener('DOMContentLoaded', function(){
 }
 </style>
 
+
+<style id="maken-final-typography-and-album">
+/* Layout album: empat foto berukuran seragam dalam kisi 2 x 2. */
+#album .gallery-grid,
+#album .gallery-grid-four {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  grid-auto-rows:auto;
+  align-items:stretch;
+  justify-items:stretch;
+  gap:12px !important;
+  width:100%;
+  max-width:690px;
+  margin-inline:auto;
+}
+#album .gallery-grid .gallery-photo,
+#album .gallery-grid-four .gallery-photo {
+  display:block;
+  width:100% !important;
+  min-width:0;
+  max-width:none !important;
+  aspect-ratio:3 / 4 !important;
+  height:auto !important;
+  padding:4px;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+#album .gallery-grid .gallery-photo img,
+#album .gallery-grid-four .gallery-photo img {
+  display:block;
+  width:100% !important;
+  height:100% !important;
+  aspect-ratio:auto !important;
+  object-fit:cover !important;
+  object-position:center center;
+  border-radius:4px;
+}
+@media(max-width:560px) {
+  #album .gallery-grid,
+  #album .gallery-grid-four {gap:9px !important}
+  #album .gallery-grid .gallery-photo,
+  #album .gallery-grid-four .gallery-photo {aspect-ratio:3 / 4 !important}
+}
+
+/* Ukuran dasar isi: 11 pt. */
+#cover,
+#invitationContent {
+  font-size:11pt !important;
+}
+#cover p,
+#cover .small,
+#cover .lead,
+#cover .cover-date,
+#cover .eyebrow,
+#cover .ornament,
+#invitationContent p,
+#invitationContent .small,
+#invitationContent .lead,
+#invitationContent .footer-note,
+#invitationContent .album-intro,
+#invitationContent .blessing-meaning,
+#invitationContent .rsvp-note,
+#invitationContent .detail-tile .label,
+#invitationContent .parents span,
+#invitationContent .parents small,
+#invitationContent .count-unit small,
+#invitationContent .date-month,
+#invitationContent .date-year {
+  font-size:11pt !important;
+  line-height:1.45 !important;
+}
+
+/* Judul dan label judul: 12 pt. */
+#cover h1,
+#cover h2,
+#cover h3,
+#cover .eyebrow,
+#invitationContent h1,
+#invitationContent h2,
+#invitationContent h3,
+#invitationContent .eyebrow,
+#invitationContent .detail-tile .label,
+#invitationContent .date-month,
+#invitationContent .date-year {
+  font-size:12pt !important;
+  line-height:1.3 !important;
+}
+
+/* Semua nama orang: 14 pt, termasuk bayi, tamu, ayah, dan ibu. */
+#cover .cover-name,
+#cover #guestName,
+#invitationContent .name-script,
+#invitationContent .signature,
+#invitationContent .parents,
+#invitationContent .detail-tile .value,
+#invitationContent .guest-name,
+#invitationContent .person-name {
+  font-size:14pt !important;
+  line-height:1.35 !important;
+}
+#cover #guestName {
+  font-family:Garamond,'Times New Roman',serif !important;
+  font-style:normal !important;
+  font-weight:400 !important;
+}
+#invitationContent .parents span,
+#invitationContent .parents small {
+  font-size:11pt !important;
+  line-height:1.35 !important;
+}
+
+/* Teks putih pada latar foto dibuat 12 pt agar nyaman dibaca. */
+#cover .lead,
+#cover .small,
+#cover .guest,
+#cover .cover-date,
+#invitationContent .lead,
+#invitationContent .small,
+#invitationContent .footer-note,
+#invitationContent .album-intro,
+#invitationContent .blessing-meaning,
+#invitationContent .detail-tile .value,
+#invitationContent .parents,
+#invitationContent .rsvp-note,
+#invitationContent .rsvp-number,
+#invitationContent .count-unit b {
+  font-size:12pt !important;
+  line-height:1.48 !important;
+}
+/* Nama orang tetap 14 pt meskipun warnanya putih atau berada di dalam teks putih. */
+#invitationContent .name-script,
+#invitationContent .signature,
+#invitationContent .parents,
+#invitationContent .detail-tile .value,
+#cover .cover-name,
+#cover #guestName {
+  font-size:14pt !important;
+}
+
+/* Ikon kalender, RSVP, musik, album, dan ikon tombol dibuat kecil dan seragam. */
+#cover .btn,
+#invitationContent .btn,
+#invitationContent button,
+#invitationContent .music-control,
+#invitationContent .calendar-actions,
+#invitationContent .rsvp-actions {
+  font-size:12pt !important;
+}
+#cover .btn svg,
+#invitationContent .btn svg,
+#invitationContent button svg,
+#invitationContent .music-control svg,
+#cover .btn i,
+#invitationContent .btn i,
+#invitationContent .icon,
+#cover .icon,
+#invitationContent .music-symbol {
+  width:12pt !important;
+  height:12pt !important;
+  font-size:12pt !important;
+  line-height:1 !important;
+}
+</style>
+
+
+<style id="maken-album-grid-correction">
+/* Koreksi tegas aturan lama yang membuat foto terakhir melebar di tengah. */
+#album .gallery-grid.gallery-grid-four {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  grid-auto-rows: auto !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  width: 100% !important;
+  max-width: 690px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  gap: 12px !important;
+}
+#album .gallery-grid.gallery-grid-four > .gallery-photo,
+#album .gallery-grid.gallery-grid-four > .gallery-photo:last-child {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  justify-self: stretch !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 3 / 4 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  padding: 4px !important;
+  overflow: hidden !important;
+}
+#album .gallery-grid.gallery-grid-four > .gallery-photo > img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  margin: 0 !important;
+  border-radius: 4px !important;
+}
+@media (max-width: 560px) {
+  #album .gallery-grid.gallery-grid-four {
+    gap: 9px !important;
+  }
+  #album .gallery-grid.gallery-grid-four > .gallery-photo,
+  #album .gallery-grid.gallery-grid-four > .gallery-photo:last-child {
+    aspect-ratio: 3 / 4 !important;
+    padding: 3px !important;
+  }
+}
+</style>
+
 </head>
 <body>
 <div aria-hidden="true" class="photo-stage">
